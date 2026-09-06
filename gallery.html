@@ -53,9 +53,9 @@
         <section class="gallery-intro">
             <div class="container">
                 <div class="intro-content">
-                    <h2>Our Memories</h2>
+                    <h2>Our Memories & Media Gallery</h2>
                     <p class="p2">Welcome to our gallery where we showcase the vibrant life at AL MADRASATHUL ISLAMIYA.
-                        From educational activities to cultural events, these images capture the essence of our learning
+                        From educational activities to cultural events, photos, and video highlights, experience our learning
                         community.</p>
                 </div>
             </div>
@@ -63,6 +63,33 @@
 
         <section class="gallery-section">
             <div class="container">
+                <!-- Video Gallery Category Section -->
+                <div class="gallery-category video-category-section" id="video-gallery-category" style="margin-bottom: 3.5rem;">
+                    <div class="gallery-category-header">
+                        <h3><i class="fas fa-play-circle"></i> Video Gallery</h3>
+                        <button class="btn-add-video open-media-modal-btn" data-media-type="video">
+                            <i class="fas fa-plus"></i> Add Video
+                        </button>
+                    </div>
+                    
+                    <div class="gallery-grid" id="video-gallery-grid">
+                        <!-- Video items rendered dynamically by gallery-video.js -->
+                    </div>
+                </div>
+
+                <!-- Photo Gallery Category Header -->
+                <div class="gallery-category-header" style="margin-top: 2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 1rem; margin-bottom: 2rem;">
+                    <h3><i class="fas fa-images"></i> Photo Gallery</h3>
+                    <button class="btn-add-video btn-add-picture open-media-modal-btn" data-media-type="picture">
+                        <i class="fas fa-plus"></i> Add Picture
+                    </button>
+                </div>
+
+                <!-- Custom Uploaded Pictures Grid -->
+                <div class="gallery-grid" id="picture-gallery-grid" style="margin-bottom: 2.5rem; display: none;">
+                    <!-- Custom pictures rendered dynamically by gallery-video.js -->
+                </div>
+
                 <h2 class="section-title">Recent Activities</h2>
 
                 <div class="gallery-category">
@@ -246,7 +273,183 @@
         </div>
     </footer>
 
+    <!-- Add Video Modal -->
+    <div id="add-video-modal" class="modal">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-video"></i> Add Video to Gallery</h3>
+                <button class="modal-close" id="close-add-video-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-video-form" class="paper-form">
+
+                    
+
+                    <!-- Local File Picker -->
+                    <div class="form-group" id="vid-file-container">
+                        <label for="video-file">Choose Video File *</label>
+                        <div class="file-drop-zone" id="vid-drop-zone">
+                            <i class="fas fa-film file-upload-icon"></i>
+                            <div class="file-drop-text">
+                                <span class="primary-text">Click or drag a video file</span>
+                                <span class="secondary-text">Supports MP4, WebM, MOV, AVI, etc.</span>
+                            </div>
+                            <input type="file" id="video-file" accept="video/*" class="file-input-hidden">
+                        </div>
+                        <div id="vid-file-selected-info" class="file-selected-badge" style="display: none;">
+                            <i class="fas fa-film"></i> <span id="vid-file-name-display">video.mp4</span>
+                            <span id="vid-file-size-display" class="file-size"></span>
+                        </div>
+                    </div>
+
+                    <!-- URL Input -->
+                    <div class="form-group" id="vid-url-container" style="display: none;">
+                        <label for="video-url">YouTube URL or Video Link *</label>
+                        <input type="url" id="video-url" placeholder="e.g. https://www.youtube.com/watch?v=...">
+                        <small class="form-hint" style="color: var(--secondary-text-color); font-size: 0.8rem; margin-top: 4px; display: block;">Supports YouTube, youtu.be, and direct video URLs</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="video-title">Title *</label>
+                        <input type="text" id="video-title" placeholder="e.g. Annual Day Program 2026" required>
+                    </div>
+
+                    <div class="form-row" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="video-category">Category</label>
+                            <select id="video-category">
+                                <option>Events &amp; Celebrations</option>
+                                <option>Classes &amp; Learning</option>
+                                <option>Competitions &amp; Awards</option>
+                                <option>Sports &amp; Activities</option>
+                                <option>Festival</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="video-duration">Duration (Optional)</label>
+                            <input type="text" id="video-duration" placeholder="e.g. 05:30">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="video-description">Description</label>
+                        <textarea id="video-description" rows="3" placeholder="Add a short description..."></textarea>
+                    </div>
+
+                    <div class="form-actions" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" id="cancel-add-video" style="padding: 0.7rem 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); background: #f1f5f9; cursor: pointer;">Cancel</button>
+                        <button type="submit" class="btn-add-video"><i class="fas fa-plus"></i> Add Video</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Picture Modal -->
+    <div id="add-picture-modal" class="modal">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header" style="background: #ffffff; color: var(--text-color); border-bottom: 1px solid #e2e8f0;">
+                <h3 style="color: var(--text-color);"><i class="fas fa-image" style="color: #10b981;"></i> Add Picture to Gallery</h3>
+                <button class="modal-close" id="close-add-picture-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-picture-form" class="paper-form">
+
+                    
+
+                    <!-- Local File Picker -->
+                    <div class="form-group" id="pic-file-container">
+                        <label for="picture-file">Choose Picture File *</label>
+                        <div class="file-drop-zone" id="pic-drop-zone">
+                            <i class="fas fa-image file-upload-icon"></i>
+                            <div class="file-drop-text">
+                                <span class="primary-text">Click or drag a picture file</span>
+                                <span class="secondary-text">Supports JPG, PNG, WEBP, GIF, etc.</span>
+                            </div>
+                            <input type="file" id="picture-file" accept="image/*" class="file-input-hidden">
+                        </div>
+                        <div id="pic-file-selected-info" class="file-selected-badge" style="display: none;">
+                            <i class="fas fa-image"></i> <span id="pic-file-name-display">image.jpg</span>
+                            <span id="pic-file-size-display" class="file-size"></span>
+                        </div>
+                        <div id="pic-image-preview-container" style="display: none; margin-top: 12px; text-align: center;">
+                            <img id="pic-image-preview-element" src="" alt="Preview" style="max-height: 180px; max-width: 100%; border-radius: 10px; border: 1px solid #cbd5e1; object-fit: contain;">
+                        </div>
+                    </div>
+
+                    <!-- URL Input -->
+                    <div class="form-group" id="pic-url-container" style="display: none;">
+                        <label for="picture-url">Picture / Image Web URL *</label>
+                        <input type="url" id="picture-url" placeholder="e.g. https://example.com/image.jpg">
+                        <small class="form-hint" style="color: var(--secondary-text-color); font-size: 0.8rem; margin-top: 4px; display: block;">Enter a direct image URL (JPEG, PNG, WEBP)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="picture-title">Title *</label>
+                        <input type="text" id="picture-title" placeholder="e.g. Annual Day 2026" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="picture-category">Category</label>
+                        <select id="picture-category">
+                            <option>Events &amp; Celebrations</option>
+                            <option>Academic &amp; Board Exams</option>
+                            <option>Competitions &amp; Awards</option>
+                            <option>Sports &amp; Trips</option>
+                            <option>Campus &amp; Facilities</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="picture-description">Description</label>
+                        <textarea id="picture-description" rows="3" placeholder="Add a short description..."></textarea>
+                    </div>
+
+                    <div class="form-actions" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" id="cancel-add-picture" style="padding: 0.7rem 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); background: #f1f5f9; cursor: pointer;">Cancel</button>
+                        <button type="submit" class="btn-add-video btn-add-picture"><i class="fas fa-plus"></i> Add Picture</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Lightbox Modal -->
+    <div id="video-player-modal" class="modal">
+        <div class="modal-content video-player-modal-content">
+            <div class="modal-header">
+                <h3 id="player-modal-title"><i class="fas fa-play-circle"></i> Video Player</h3>
+                <button class="modal-close" id="close-video-player-modal">&times;</button>
+            </div>
+            <div class="modal-body player-modal-body">
+                <div class="video-responsive-wrapper">
+                    <iframe id="video-player-iframe" src="" title="Video Player" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                    <video id="video-player-html5" controls style="display: none; width: 100%; height: 100%;"></video>
+                </div>
+                <div class="player-info-container">
+                    <p id="player-modal-desc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-confirm-modal" class="modal">
+        <div class="modal-content" style="max-width: 440px; text-align: center; padding: 2rem; border-radius: 16px;">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background: #fee2e2; color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.2rem auto;">
+                <i class="fas fa-trash-alt"></i>
+            </div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem; color: var(--text-color);" id="delete-modal-title">Delete Media Item?</h3>
+            <p style="color: var(--secondary-text-color); font-size: 0.95rem; margin-bottom: 1.8rem;" id="delete-modal-msg">Are you sure you want to remove this item from the gallery? This action cannot be undone.</p>
+            <div style="display: flex; gap: 0.8rem; justify-content: center;">
+                <button type="button" id="cancel-delete-btn" style="flex: 1; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; font-weight: 600; cursor: pointer;">Cancel</button>
+                <button type="button" id="confirm-delete-btn" style="flex: 1; padding: 0.75rem; border-radius: 8px; border: none; background: #ef4444; color: #ffffff; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script src="gallery-video.js"></script>
 </body>
 
 </html>
