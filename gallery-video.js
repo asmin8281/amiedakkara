@@ -452,6 +452,7 @@
                 newVideo.fileName = file.name;
                 newVideo.fileBlob = file;
                 newVideo.thumbnail = await generateThumbnail(file);
+                newVideo.url = null;
             } else {
                 const url = document.getElementById('video-url').value.trim();
                 if (!url) { alert('Please enter a video URL.'); return; }
@@ -551,22 +552,34 @@
         if (titleEl) titleEl.innerHTML = `<i class="fas fa-play-circle"></i> ${video.title}`;
         if (descEl) descEl.textContent = video.description || '';
 
-        if (video.sourceType === 'file' || video.fileBlob) {
-            if (iframe) { iframe.style.display = 'none'; iframe.src = ''; }
-            if (html5) {
-                html5.style.display = 'block';
-                if (activeObjectUrls[video.id]) URL.revokeObjectURL(activeObjectUrls[video.id]);
-                const blobUrl = URL.createObjectURL(video.fileBlob);
-                activeObjectUrls[video.id] = blobUrl;
-                html5.src = blobUrl;
-                html5.play().catch(() => {});
-            }
-        } else {
+    if (video.sourceType === 'file' && video.fileBlob) {
+        if (iframe) {
+        iframe.style.display = 'none';
+        iframe.src = '';
+    }
+
+    if (html5) {
+        html5.style.display = 'block';
+
+        // Create a fresh URL from the stored video file
+        const objectUrl = URL.createObjectURL(video.fileBlob);
+
+        activeObjectUrls[video.id] = objectUrl;
+
+        html5.src = objectUrl;
+        html5.load();
+
+        html5.play().catch((error) => {
+            console.log('Autoplay prevented:', error);
+        });
+    }
+} else {
             const ytId = video.videoId || parseYouTubeId(video.url);
             if (ytId) {
                 if (iframe) { iframe.style.display = 'block'; iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1`; }
                 if (html5) { html5.style.display = 'none'; html5.pause(); }
             } else {
+                // Fallback for direct video URLs
                 if (iframe) { iframe.style.display = 'none'; iframe.src = ''; }
                 if (html5) { html5.style.display = 'block'; html5.src = video.url; html5.play().catch(() => {}); }
             }
@@ -581,6 +594,9 @@
         const html5  = document.getElementById('video-player-html5');
         if (iframe) iframe.src = '';
         if (html5)  { html5.pause(); html5.src = ''; }
+        // Revoke any active object URLs to free memory
+        Object.values(activeObjectUrls).forEach(url => URL.revokeObjectURL(url));
+        activeObjectUrls = {};
         if (modal)  { modal.classList.remove('active', 'show'); document.body.style.overflow = ''; }
     }
 

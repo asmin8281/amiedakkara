@@ -4141,82 +4141,142 @@ code {
 }
 
 /* Modals Active override */
+
 .modal.active, .modal.show {
+
     display: flex !important;
+
     align-items: center;
+
     justify-content: center;
+
     opacity: 1;
+
     visibility: visible;
+
 }
 
 .video-modal-content {
+
     width: 90%;
+
     max-width: 600px;
+
     border-radius: 16px;
+
     background: #ffffff !important;
+
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
     overflow: hidden;
+
 }
 
 .video-player-modal-content {
+
     width: 92%;
+
     max-width: 900px;
+
     border-radius: 16px;
+
     background: #0f172a !important;
+
     color: #ffffff;
+
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
     overflow: hidden;
+
 }
 
 .video-player-modal-content .modal-header {
+
     background: #1e293b;
+
     border-bottom: 1px solid #334155;
+
 }
 
 .video-player-modal-content .modal-header h3 {
+
     color: #ffffff;
+
 }
 
 .video-player-modal-content .modal-close {
+
     color: #94a3b8;
+
 }
 
 .video-player-modal-content .modal-close:hover {
+
     color: #ffffff;
+
     background: rgba(255, 255, 255, 0.1);
+
 }
 
 .player-modal-body {
+
     padding: 0 !important;
+
     background: #000000;
+
 }
 
 .video-responsive-wrapper {
+
     position: relative;
+
     padding-bottom: 56.25%; /* 16:9 ratio */
+
     height: 0;
+
     overflow: hidden;
+
     background: #000;
+
 }
 
-.video-responsive-wrapper iframe {
+/* FIXED: applies to both YouTube iframe AND uploaded video */
+
+.video-responsive-wrapper iframe,
+.video-responsive-wrapper video {
+
     position: absolute;
+
     top: 0;
+
     left: 0;
+
     width: 100%;
+
     height: 100%;
+
     border: 0;
+
+    object-fit: contain;
+
 }
 
 .player-info-container {
+
     padding: 1.2rem 1.5rem;
+
     background: #0f172a;
+
 }
 
 .player-info-container p {
+
     color: #cbd5e1;
+
     font-size: 0.95rem;
+
     margin: 0;
+
 }
 
 /* Toast Alert Notification */
